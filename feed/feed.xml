@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="pretty-atom-feed.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <title>追趣Eleventy博客模板</title>
+  <subtitle>追趣Eleventy博客模板</subtitle>
+  <link href="https://zhuiqu.net/feed/feed.xml" rel="self" />
+  <link href="https://zhuiqu.net/" />
+  <updated>2026-12-09T00:00:00Z</updated>
+  <id>https://zhuiqu.net/</id>
+  <author>
+    <name>作者名称</name>
+    <email>email@gmail.com</email>
+  </author>
+  <entry>
+    <title>独立博客的长期维护清单：内容、安全与阅读体验</title>
+    <link href="https://zhuiqu.net/posts/sixth-blog/" />
+    <updated>2026-12-09T00:00:00Z</updated>
+    <id>https://zhuiqu.net/posts/sixth-blog/</id>
+    <content type="html">&lt;h2&gt;内容与备份&lt;/h2&gt;
+&lt;p&gt;博客最重要的是内容，其次是备份。文章放在 Git 仓库里，每次修改都有记录，比网盘同步可靠。&lt;/p&gt;
+&lt;p&gt;图片和附件单独备份一份，避免仓库体积过大。数据库类的内容定期导出，存放在本地和云端各一份。&lt;/p&gt;
+&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://zhuiqu.net/posts/sixth-blog/aAkb2i-Ges-1000.avif 1000w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://zhuiqu.net/posts/sixth-blog/aAkb2i-Ges-1000.webp 1000w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://zhuiqu.net/posts/sixth-blog/aAkb2i-Ges-1000.jpeg&quot; alt=&quot;追趣Eleventy博客配图&quot; width=&quot;1000&quot; height=&quot;600&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;h2&gt;安全检查&lt;/h2&gt;
+&lt;p&gt;定期更新依赖，关注构建日志里的警告。后台登录入口尽量少暴露，密码使用独立的一组。&lt;/p&gt;
+&lt;p&gt;如果站点接入了统计或者评论服务，检查一下权限和密钥，不用的服务及时关闭。&lt;/p&gt;
+&lt;h2&gt;阅读体验&lt;/h2&gt;
+&lt;p&gt;每隔一段时间用手机打开自己的站点，看看加载速度和排版。失效的链接、过期的截图、错位的代码块，发现就顺手修掉。&lt;/p&gt;
+&lt;p&gt;读者留言和邮件尽量回复，很多选题就是从交流里来的。博客不需要每天更新，保持稳定的节奏，才能长久写下去。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>免费静态托管平台怎么选：常见方案对比与使用建议</title>
+    <link href="https://zhuiqu.net/posts/fifth-blog/" />
+    <updated>2026-12-02T00:00:00Z</updated>
+    <id>https://zhuiqu.net/posts/fifth-blog/</id>
+    <content type="html">&lt;h2&gt;常见平台对比&lt;/h2&gt;
+&lt;p&gt;GitHub Pages 适合纯静态站点，和代码仓库直接绑定。Netlify 和 Vercel 的构建流程更灵活，支持重定向和函数。Cloudflare Pages 的访问速度在国内表现不错，配置也简单。&lt;/p&gt;
+&lt;p&gt;几家平台都有免费额度，个人博客的流量一般用不完。&lt;/p&gt;
+&lt;h2&gt;选择时看什么&lt;/h2&gt;
+&lt;p&gt;先看构建速度和稳定性，再看域名绑定和 HTTPS 是否方便。国内访问速度也要考虑，必要时可以备用一个镜像。&lt;/p&gt;
+&lt;p&gt;数据导出和迁移成本同样重要。绑定自定义域名后，换平台只需要改 DNS 解析，文章都在仓库里，几乎没有迁移负担。&lt;/p&gt;
+&lt;h2&gt;迁移并不难&lt;/h2&gt;
+&lt;p&gt;静态站点的好处是所有内容都是文件，换平台时重新构建一次就能上线。提前把构建命令和环境变量记在 README 里，隔很久再迁移也不会手忙脚乱。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>从提交习惯到分支协作：Git 版本管理经验整理</title>
+    <link href="https://zhuiqu.net/posts/fourth-blog/" />
+    <updated>2026-11-19T00:00:00Z</updated>
+    <id>https://zhuiqu.net/posts/fourth-blog/</id>
+    <content type="html">&lt;h2&gt;小步提交&lt;/h2&gt;
+&lt;p&gt;一次提交只做一件事，改样式和改内容分开。提交范围小，出问题时容易定位，回滚也干净。&lt;/p&gt;
+&lt;p&gt;写文章时同样如此，结构调整和文字润色分成两次提交，历史记录看起来清晰。&lt;/p&gt;
+&lt;h2&gt;提交信息写清楚&lt;/h2&gt;
+&lt;p&gt;提交信息用一句话说明这次改了什么，必要时再补一行原因。避免只写 update 或者 fix，过几个月自己都看不懂。&lt;/p&gt;
+&lt;p&gt;团队协作时，提交信息是沟通的一部分，写清楚能减少很多来回确认。&lt;/p&gt;
+&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://zhuiqu.net/posts/fourth-blog/aAkb2i-Ges-1000.avif 1000w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://zhuiqu.net/posts/fourth-blog/aAkb2i-Ges-1000.webp 1000w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://zhuiqu.net/posts/fourth-blog/aAkb2i-Ges-1000.jpeg&quot; alt=&quot;追趣Eleventy博客配图&quot; width=&quot;1000&quot; height=&quot;600&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;h2&gt;分支与回滚&lt;/h2&gt;
+&lt;p&gt;个人博客直接在主干提交问题不大，改动较大时开一个分支，预览确认后再合并。&lt;/p&gt;
+&lt;p&gt;遇到误删或者改坏，用 Git 找回旧版本比重写省事。养成每天推送的习惯，本地硬盘坏了也不至于丢文章。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>网页图片优化：压缩、格式选择、懒加载与尺寸控制</title>
+    <link href="https://zhuiqu.net/posts/third-blog/" />
+    <updated>2026-11-06T00:00:00Z</updated>
+    <id>https://zhuiqu.net/posts/third-blog/</id>
+    <content type="html">&lt;h2&gt;控制图片体积&lt;/h2&gt;
+&lt;p&gt;博客里的图片是页面变慢的主要原因。上传前先压缩，把几 MB 的原图压到几百 KB，肉眼几乎看不出差别。&lt;/p&gt;
+&lt;p&gt;截图和示意图可以用工具批量处理，保留宽度足够显示即可，不必追求超高分辨率。&lt;/p&gt;
+&lt;h2&gt;选择合适格式&lt;/h2&gt;
+&lt;p&gt;照片适合用 WebP 或 AVIF，图标和线条图用 SVG。格式选对了，体积能小一半以上。&lt;/p&gt;
+&lt;p&gt;不少静态站点生成器支持图片转换，构建时自动生成多种格式和尺寸，模板里写好属性就行。&lt;/p&gt;
+&lt;h2&gt;懒加载与尺寸&lt;/h2&gt;
+&lt;p&gt;图片加上懒加载属性后，浏览器只加载当前屏幕附近的图片，首屏速度会快不少。&lt;/p&gt;
+&lt;p&gt;同时给图片写明宽高，页面加载时不会因为图片撑开而发生跳动。长文章里图片多的时候，这一点对阅读体验影响很大。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>用 Markdown 写博客：我的写作习惯与文章结构整理方法</title>
+    <link href="https://zhuiqu.net/posts/second-blog/" />
+    <updated>2026-10-23T00:00:00Z</updated>
+    <id>https://zhuiqu.net/posts/second-blog/</id>
+    <content type="html">&lt;h2&gt;标题层级保持简单&lt;/h2&gt;
+&lt;p&gt;一篇文章通常只用一个一级标题，小节用二级标题。层级太深会让目录和页面结构显得复杂，也不利于搜索引擎理解内容。&lt;/p&gt;
+&lt;p&gt;标题里尽量写清楚这一节讲什么，不用为了吸引点击写夸张的句子。读者扫一眼标题就知道文章大概在说什么。&lt;/p&gt;
+&lt;h2&gt;段落与排版&lt;/h2&gt;
+&lt;p&gt;段落控制在三四行以内，一个段落只讲一件事。长段落拆开之后，手机上阅读会轻松很多。&lt;/p&gt;
+&lt;p&gt;列表适合罗列要点，但不要整篇文章都是列表。代码和命令放进代码块，读者复制时不容易出错。&lt;/p&gt;
+&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://zhuiqu.net/posts/second-blog/aAkb2i-Ges-1000.avif 1000w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://zhuiqu.net/posts/second-blog/aAkb2i-Ges-1000.webp 1000w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://zhuiqu.net/posts/second-blog/aAkb2i-Ges-1000.jpeg&quot; alt=&quot;追趣Eleventy博客配图&quot; width=&quot;1000&quot; height=&quot;600&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;p&gt;引用和强调少用，用多了会分散注意力。&lt;/p&gt;
+&lt;h2&gt;素材和草稿管理&lt;/h2&gt;
+&lt;p&gt;平时遇到值得写的素材，先记在草稿文件里，攒够内容再整理成文。草稿和成文放在同一个目录，命名上区分清楚，找起来方便。&lt;/p&gt;
+&lt;p&gt;发布前通读一遍，删掉重复的句子和没用的铺垫。文章短一点没关系，信息准确更重要。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>第一次搭建静态博客：从本地开发到部署上线的完整记录</title>
+    <link href="https://zhuiqu.net/posts/first-blog/" />
+    <updated>2026-10-09T00:00:00Z</updated>
+    <id>https://zhuiqu.net/posts/first-blog/</id>
+    <content type="html">&lt;h2&gt;为什么选择静态博客&lt;/h2&gt;
+&lt;p&gt;静态博客的页面在构建时生成，部署后就是一组 HTML、CSS 和图片文件，不需要数据库和服务器进程。访问速度快，维护成本低，适合以文字为主的个人站点。&lt;/p&gt;
+&lt;p&gt;我之前的站点跑在虚拟主机上，插件和主题更新频繁，偶尔还会被扫描器撞库。换成静态方案后，能折腾的地方少了，写作反而更专注。&lt;/p&gt;
+&lt;h2&gt;本地搭建流程&lt;/h2&gt;
+&lt;p&gt;安装 Node.js 后，用一条命令初始化项目，再把模板文件换成自己喜欢的样式。文章用 Markdown 写，放在内容目录里，构建时自动生成列表页和详情页。&lt;/p&gt;
+&lt;p&gt;本地预览也很简单，启动开发服务器就能实时看到修改效果。第一次配置大概花了半小时，后面写文章几乎不用再碰配置文件。&lt;/p&gt;
+&lt;h2&gt;部署与日常维护&lt;/h2&gt;
+&lt;p&gt;把代码推送到代码托管平台，再接入静态托管服务，每次推送都会自动构建和发布。域名解析和 HTTPS 证书在托管平台后台就能完成。&lt;/p&gt;
+&lt;p&gt;日常维护主要是三件事：写文章、定期更新依赖、检查备份。没有服务器要管，迁移到别的平台也只需要改一下构建命令。&lt;/p&gt;
+</content>
+  </entry>
+</feed>
