@@ -1,0 +1,47 @@
+---js
+const numberOfLatestPostsToShow = 10;
+---
+<div class="page-layout">
+	<div class="main-column">
+		{% set postsCount = collections.posts | length %}
+		{% set latestPostsCount = postsCount | min(numberOfLatestPostsToShow) %}
+		<h2 class="latest-posts-heading"><i class="bi bi-rss"></i> 最新</h2>
+
+		{% set postslist = collections.posts | head(-1 * numberOfLatestPostsToShow) %}
+		{% set postslistCounter = postsCount %}
+		{% include "postslist.njk" %}
+
+		{% set morePosts = postsCount - numberOfLatestPostsToShow %}
+		{% if morePosts > 0 %}
+		<p>另有 {{ morePosts }} 篇文章，<a href="/categories/">查看全部</a>。</p>
+		{% endif %}
+
+		{# List every content page in the project #}
+		{#
+		<ul>
+			{%- for entry in collections.all %}
+			<li><a href="{{ entry.url }}"><code>{{ entry.url }}</code></a></li>
+			{%- endfor %}
+		</ul>
+		#}
+	</div>
+	<div class="sidebar-column">
+		<div class="sidebar-section">
+			<h3 class="sidebar-heading"><i class="bi bi-person-square"></i> 关于</h3>
+			<div>
+				我是{{ metadata.author.name }}，记录技术实践与日常思考。
+				<a href="/about/">了解更多</a>
+			</div>
+		</div>
+		<div class="sidebar-section">
+			<h3 class="sidebar-heading"><i class="bi bi-tags"></i> 标签</h3>
+			<div class="tag-cloud">
+				{% set tagslist = collections | getKeys | filterTagList | sortAlphabetically | head(16) %}
+				{% for tag in tagslist %}
+					{% set tagUrl %}/tags/{{ tag | tagCode }}/{% endset %}
+					<a href="{{ tagUrl }}" class="tag-chip">{{ tag }}</a>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+</div>

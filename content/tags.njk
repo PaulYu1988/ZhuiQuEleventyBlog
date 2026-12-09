@@ -1,0 +1,18 @@
+<div class="page-layout">
+	<div class="main-column">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="/">首页</a></li>
+				<li class="breadcrumb-item active" aria-current="page">标签</li>
+			</ol>
+		</nav>
+		<div class="tag-cloud">
+			{% for tag in collections | getKeys | filterTagList | sortAlphabetically %}
+				{% set tagUrl %}/tags/{{ tag | tagCode }}/{% endset %}
+				<a href="{{ tagUrl }}" class="tag-chip">{{ tag }}</a>
+			{% endfor %}
+		</div>
+	</div>
+	<div class="sidebar-column">
+	</div>
+</div>

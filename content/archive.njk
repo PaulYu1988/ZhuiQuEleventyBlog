@@ -1,0 +1,100 @@
+---js
+const pagination = {
+	data: 'collections.posts',
+	size: 10,
+	alias: 'postsOnPage'
+}
+const eleventyComputed = {
+	permalink : function (data) {
+      return data.pagination.pageNumber === 0
+        ? "/categories/"
+        : `/categories/page/${data.pagination.pageNumber + 1}/`;
+    }
+}
+---
+
+<div class="page-layout">
+	<div class="main-column">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">首页</a></li>
+			<li class="breadcrumb-item active" aria-current="page">最新</li>
+		</ol>
+	</nav>
+	{% set postslist = postsOnPage %}
+	{% include "postslist.njk" %}
+	{% if pagination.pages | length > 1 %}
+		<nav aria-label="Page navigation example">
+			<ul class="pagination">
+			{% if pagination.pageNumber > 0 %}
+				<li class="page-item">
+					<a class="page-link" href="{{ pagination.hrefs[pagination.pageNumber - 1] }}" aria-label="Previous">
+						<span aria-hidden="true">&laquo;</span>
+					</a>
+				</li>
+			{% else %}
+				<li class="page-item disabled">
+					<a class="page-link" aria-label="Previous">
+						<span aria-hidden="true">&laquo;</span>
+					</a>
+				</li>
+			{% endif %}
+			{% for page in pagination.pages %}
+				{% set idx = loop.index0 %}
+				{% if idx == pagination.pageNumber %}
+					<li class="page-item active">
+						<a class="page-link" href="#" aria-current="page">{{ idx + 1 }}</a>
+					</li>
+				{% else %}
+					<li class="page-item"><a class="page-link" href="{{ pagination.hrefs[idx] }}">{{ idx + 1 }}</a></li>
+				{% endif %}
+			{% endfor %}
+			{% if pagination.pageNumber + 1 < pagination.pages | length %}
+				<li class="page-item">
+					<a class="page-link" href="{{ pagination.hrefs[pagination.pageNumber + 1] }}" aria-label="Next">
+						<span aria-hidden="true">&raquo;</span>
+					</a>
+				</li>
+			{% else %}
+				<li class="page-item disabled">
+					<a class="page-link" aria-label="Next">
+						<span aria-hidden="true">&raquo;</span>
+					</a>
+				</li>
+			{% endif %}
+			</ul>
+		</nav>
+	{% endif%}
+	</div>
+	<div class="sidebar-column">
+		<div class="sidebar-section">
+			<h3 class="sidebar-heading"><i class="bi bi-folder2"></i> 分类</h3>
+			<ul class="sidebar-list">
+				{% for item in collections.postsByCategory %}
+					<li class="sidebar-list-item">
+						<a href="/categories/{{ item.code }}/">
+							{{ item.category }}
+						</a>
+						<span class="count-badge">{{ item.posts.length }}</span>
+					</li>
+				{% endfor %}
+			</ul>
+		</div>
+		<div class="sidebar-section">
+			<h3 class="sidebar-heading"><i class="bi bi-calendar3"></i> 月度归档</h3>
+			<ul class="sidebar-list">
+				{% for item in collections.postsByYearMonth %}
+					{% set ym = item.yearMonth %}
+					{% set year = ym | yearFromYearMonth %}
+					{% set month = ym | monthFromYearMonth %}
+					<li class="sidebar-list-item">
+						<a href="/categories/{{ year }}{{ month }}/">
+							{{ item.date | readableDate("yyyy年LL月") }}
+						</a>
+						<span class="count-badge">{{ item.posts.length }}</span>
+					</li>
+				{% endfor %}
+			</ul>
+		</div>
+	</div>
+</div>

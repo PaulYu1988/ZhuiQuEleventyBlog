@@ -1,0 +1,101 @@
+---
+layout: layouts/base.njk
+---
+{# Only include the syntax highlighter CSS on blog posts #}
+<style>{% include "node_modules/prismjs/themes/prism-okaidia.css" %}</style>
+<style>{% include "css/prism-diff.css" %}</style>
+{%- set relatedPosts = [] %}
+{%- for tag in tags | filterTagList %}
+	{% for item in collections.postsByTag %}
+		{% if item.key == tag %}
+			{%- for p in item.posts %}
+				{% set exists = false %}
+				{% for existing in relatedPosts %}
+					{% if existing.url == p.url %}
+						{% set exists = true %}
+					{% endif %}
+				{% endfor %}
+				{% if not exists and p.url != page.url %}
+					{% set relatedPosts = (relatedPosts.push(p), relatedPosts) %}
+				{% endif %}
+			{%- endfor %}
+		{% endif %}
+	{% endfor %}
+{%- endfor %}
+{%- set relatedPosts = relatedPosts | head(5) %}
+{%- if relatedPosts | length < 5 %}
+	{%- set categoryPosts = collections.posts | postsInCategory(category, page.url, relatedPosts) | shuffle | head(5 - (relatedPosts | length)) %}
+	{%- for p in categoryPosts %}
+		{% set relatedPosts = (relatedPosts.push(p), relatedPosts) %}
+	{%- endfor %}
+{%- endif %}
+<div class="page-layout">
+	<div class="main-column">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="/"><i class="bi bi-house-door" aria-hidden="true"></i>首页</a></li>
+				{%- for categoryItem in collections.postsByCategory %}
+					{%- if categoryItem.category == category %}
+				<li class="breadcrumb-item"><a href="/categories/{{ categoryItem.code }}/">{{ categoryItem.category }}</a></li>
+					{%- endif %}
+				{%- endfor %}
+			</ol>
+		</nav>
+		<h1 class="post-title">{{ title }}</h1>
+		<div class="post-metadata">
+			<time datetime="{{ page.date | htmlDateString }}"><i class="bi bi-calendar3" aria-hidden="true"></i>{{ page.date | readableDate }}</time>
+			{%- for tag in tags | filterTagList %}
+				{%- set tagUrl %}/tags/{{ tag | tagCode }}/{% endset %}
+				<a class="post-list-tag" href="{{ tagUrl }}">{{ tag }}</a>
+			{%- endfor %}
+		</div>
+		<div class="post-content">
+		{{ content | safe }}
+		</div>
+		{%- if collections.posts %}
+			{%- set previousPost = collections.posts | getPreviousCollectionItem %}
+			{%- set nextPost = collections.posts | getNextCollectionItem %}
+			{%- if nextPost or previousPost %}
+			<ul class="links-nextprev">
+				{%- if previousPost %}<li class="links-nextprev-prev">上一篇：<a href="{{ previousPost.url }}">{{ previousPost.data.title }}</a></li>{% endif %}
+				{%- if nextPost %}<li class="links-nextprev-next">下一篇：<a href="{{ nextPost.url }}">{{ nextPost.data.title }}</a></li>{% endif %}
+			</ul>
+			{%- endif %}
+		{%- endif %}
+	</div>
+	<div class="sidebar-column">
+		<div class="sidebar">
+			<div class="sidebar-section">
+				<h3 class="sidebar-heading"><i class="bi bi-folder2"></i> 分类</h3>
+				<ul class="sidebar-list">
+					{%- for item in collections.postsByCategory %}
+						{% if item.category == category %}
+							<li class="sidebar-list-item active">
+								<a href="/categories/{{ item.code }}/" aria-current="page">{{ item.category }}</a>
+								<span class="count-badge">{{ item.posts.length }}</span>
+							</li>
+						{% else %}
+							<li class="sidebar-list-item">
+								<a href="/categories/{{ item.code }}/">{{ item.category }}</a>
+								<span class="count-badge">{{ item.posts.length }}</span>
+							</li>
+						{% endif %}
+					{%- endfor %}
+				</ul>
+			</div>
+			{%- if relatedPosts | length %}
+			<div class="sidebar-section">
+				<h3 class="sidebar-heading"><i class="bi bi-archive"></i> 相关文章</h3>
+				<ul class="sidebar-list">
+					{%- for post in relatedPosts %}
+						<li class="sidebar-list-item">
+							<a href="{{ post.url }}">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{% endif %}</a>
+						</li>
+					{% endfor %}
+				</ul>
+			</div>
+			{%- endif %}
+		</div>
+	</div>
+</div>
+

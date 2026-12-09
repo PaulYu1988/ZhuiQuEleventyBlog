@@ -1,0 +1,27 @@
+<ul class="post-list">
+{%- for post in postslist | reverse %}
+	<li class="post-list-item">
+		{%- set heroImage = post | heroImageSource %}
+		{%- if heroImage %}
+			<a class="post-list-image" href="{{ post.url }}">
+				<img src="{{ heroImage }}" eleventy:output="{{ post.url }}" eleventy:optional="keep" alt="{{ post.data.heroImageAlt or post.data.title or '' }}" loading="lazy" decoding="async">
+			</a>
+		{%- endif %}
+		<div class="post-list-content">
+			<div class="post-list-title-heading">
+				<a href="{{ post.url }}" class="post-list-title">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{% endif %}</a>
+			</div>
+			{%- if post.data.description %}
+				<p class="post-list-description">{{ post.data.description }}</p>
+			{%- endif %}
+			<div class="post-list-meta">
+				<time datetime="{{ post.date | htmlDateString }}"><i class="bi bi-calendar3"></i>{{ post.date | readableDate("yyyy-LL-dd") }}</time>
+				{%- for tag in post.data.tags | filterTagList %}
+					{%- set tagUrl %}/tags/{{ tag | tagCode }}/{% endset %}
+					<a class="post-list-tag" href="{{ tagUrl }}">{{ tag }}</a>
+				{%- endfor %}
+			</div>
+		</div>
+	</li>
+{%- endfor %}
+</ul>

@@ -1,0 +1,48 @@
+---js
+// <script>
+const pagination = {
+	data: "collections.postsByTag",
+	size: 1,
+	alias: "tag",
+};
+
+const eleventyExcludeFromCollections = true;
+
+const eleventyComputed = {
+	title: "{{ tag.key }} 标签 - {{ metadata.title }}",
+	permalink: function(data) {
+		return `/tags/${data.tag.code}/`;
+	},
+	description: function(data) {
+		return data.tag.metaDescription;
+	},
+	keywords: function(data) {
+		return data.tag.metaKeywords;
+	}
+};
+---
+<div class="page-layout">
+	<div class="main-column">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="/">首页</a></li>
+				<li class="breadcrumb-item" aria-current="page"><a href="/tags/">标签</a></li>
+				<li class="breadcrumb-item active" aria-current="page">{{ tag.key }}</li>
+			</ol>
+		</nav>
+		{% set postslist = tag.posts %}
+		{% include "postslist.njk" %}
+	</div>
+	<div class="sidebar-column">
+		<div class="sidebar-section">
+			<h3 class="sidebar-heading"><i class="bi bi-tags"></i> 标签</h3>
+			<div class="tag-cloud">
+				{% set tagslist = collections | getKeys | filterTagList | sortAlphabetically | head(16) %}
+				{% for tag in tagslist %}
+					{% set tagUrl %}/tags/{{ tag | tagCode }}/{% endset %}
+					<a href="{{ tagUrl }}" class="tag-chip">{{ tag }}</a>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+</div>
